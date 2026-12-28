@@ -110,7 +110,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_links.ttl"))
       @ttl2html.output_html_files
       expect(File.exist?("/tmp/html/bbbb.html")).to be true
-      cont = File.open("/tmp/html/bbbb.html").read
+      cont = File.read("/tmp/html/bbbb.html")
       html = Capybara.string cont
       #puts cont
       expect(html).to have_link("test title", href: "a/")
@@ -131,16 +131,16 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/a/index.html").read
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_title("test title")
-      cont = File.open("/tmp/html/a/b.html").read
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_title("no title")
-      cont = File.open("/tmp/html/b.html").read
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_title("test label")
-      cont = File.open("/tmp/html/c.html").read
+      cont = File.read("/tmp/html/c.html")
       html = Capybara.string cont
       expect(html).to have_title("test title")
     end
@@ -148,7 +148,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_title.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/a/b.html").read
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_title("test title example")
     end
@@ -156,7 +156,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_title_perclass.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_title_perclass.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/a/index.html").read
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_title("test description")
     end
@@ -164,7 +164,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/b.html").read
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_link("test title", href: "a/")
     end
@@ -172,7 +172,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/a/b.html").read
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Class")
     end
@@ -180,11 +180,11 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_subtitle.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_description.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/b.html").read
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("h1 + p.lead", text: "description")
 
-      cont = File.open("/tmp/html/c.html").read
+      cont = File.read("/tmp/html/c.html")
       html = Capybara.string cont
       expect(html).to have_css("dd a + small", text: "description")
     end
@@ -192,11 +192,11 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_subtitle_perclass.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_description.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/b.html").read
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("h1 + p.lead", text: "description")
 
-      cont = File.open("/tmp/html/c.html").read
+      cont = File.read("/tmp/html/c.html")
       html = Capybara.string cont
       expect(html).to have_css("dd a + small", text: "description")
     end
@@ -204,13 +204,13 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_shape.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/a/b.html").read
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Name")
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_ja.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_shape.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/a/b.html").read
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "名称")
     end
@@ -218,7 +218,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_shape2.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/b.html").read
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Name")
     end
@@ -226,7 +226,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/b.html").read
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_link "a"
       expect(html).to have_css("dt", text: /Referred to as/)
@@ -235,16 +235,16 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/shape_with_instances.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/a.html").read
+      cont = File.read("/tmp/html/a.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Library")
-      cont = File.open("/tmp/html/b.html").read
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Author")
-      cont = File.open("/tmp/html/00b.html").read
+      cont = File.read("/tmp/html/00b.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Author")
-      cont = File.open("/tmp/html/libraryA.html").read
+      cont = File.read("/tmp/html/libraryA.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Library")
       expect(html).to have_css("dt", text: "Holding")
@@ -253,7 +253,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_ja.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/shape_with_instances_ja.ttl"))
       @ttl2html.output_html_files
-      cont = File.open("/tmp/html/a.html").read
+      cont = File.read("/tmp/html/a.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Library")
       cont = File.read("/tmp/html/b.html", encoding: "UTF-8")
@@ -266,7 +266,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
       expect(File).to exist "/tmp/html/index.html"
-      cont = File.open("/tmp/html/index.html").read
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_link href: "a/"
       expect(html).to have_link href: "c"
@@ -279,7 +279,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_multi_top_class.ttl"))
       @ttl2html.output_html_files
       expect(File).to exist "/tmp/html/index.html"
-      cont = File.open("/tmp/html/index.html").read
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_link href: "a/"
       expect(html).to have_link href: "c"
@@ -289,7 +289,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
       expect(File).to exist "/tmp/html/index.html"
-      cont = File.open("/tmp/html/index.html").read
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html.find("div.row ul li:nth-child(1)")).to have_link href: "a/"
       expect(html.find("div.row ul li:nth-child(2)")).to have_link href: "a/b"
@@ -308,7 +308,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_top_order.ttl"))
       @ttl2html.output_html_files
       expect(File).to exist "/tmp/html/index.html"
-      cont = File.open("/tmp/html/index.html").read
+      cont = File.read("/tmp/html/index.html")
       #puts cont
       html = Capybara.string cont
       expect(html.find("div.row ul li:nth-child(1)")).to have_link href: "c"
@@ -320,7 +320,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_top_schema_position.ttl"))
       @ttl2html.output_html_files
       expect(File).to exist "/tmp/html/index.html"
-      cont = File.open("/tmp/html/index.html").read
+      cont = File.read("/tmp/html/index.html")
       #puts cont
       html = Capybara.string cont
       expect(html.find("div.row ul li:nth-child(1)")).to have_link href: "c"
@@ -332,7 +332,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_top_schema_position2.ttl"))
       @ttl2html.output_html_files
       expect(File).to exist "/tmp/html/index.html"
-      cont = File.open("/tmp/html/index.html").read
+      cont = File.read("/tmp/html/index.html")
       #puts cont
       html = Capybara.string cont
       expect(html.find("div.row ul li:nth-child(1)")).to have_link href: "c"
@@ -356,7 +356,7 @@ RSpec.describe TTL2HTML::App do
       expect(File).to exist "/tmp/html/about.html"
       expect(File).to exist "/tmp/html/AShape.html"
       expect(File).to exist "/tmp/html/AShape.ttl"
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("h2#shapes")
       expect(html).to have_css("h3", text: "Book")
@@ -367,7 +367,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_toc.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/shape.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("div.row nav#toc")
     end
@@ -375,7 +375,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/shape.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("h2#shapes")
       expect(html).to have_css("h3#AShape", text: "Book")
@@ -384,7 +384,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/empty_shape.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("h2#shapes")
       expect(html).not_to have_css("h3#BShape")
@@ -394,7 +394,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/shape_order.ttl"))
       @ttl2html.output_html_files
       expect(File).to exist "/tmp/html/a.html"
-      cont = open("/tmp/html/a.html"){|io| io.read }
+      cont = File.read("/tmp/html/a.html")
       html = Capybara.string cont
       expect(html).to have_css("dl dt:nth-child(1)", text: /^Name$/)
       expect(html).to have_css("dl dt:nth-of-type(2)", text: /^Description$/)
@@ -411,7 +411,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_shape_orders.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/shape_with_instances_ja.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("h2#shapes")
       expect(html).to have_css("h2#shapes + h3", text: "Item")
@@ -420,7 +420,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/shape.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("h3", text: "Book")
       expect(html).to have_link("http://schema.org/Book")
@@ -429,7 +429,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/shape.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("h3", text: "Book")
       expect(html).to have_link("http://schema.org/Book")
@@ -438,7 +438,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/versions.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("h2#versions + dl")
       expect(html.all("h2#versions + dl dt").size).to eq 2
@@ -449,7 +449,7 @@ RSpec.describe TTL2HTML::App do
       expect(html).to have_css("h2#versions + dl dd a", text: "subset2.ttl")
       expect(html).to have_css("h2#versions + dl dd a[href='https://example.org/note.html']")
       expect(html).to have_css("h2#versions + dl dd a[href='https://blog.example.org/features/2']")
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("h2#versions", text: /^Latest dataset/)
       expect(html).to have_css("h2#versions + dl dt", text: /^2021-12-12$/)
@@ -459,10 +459,10 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/toplevel.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("div.jumbotron p", text: /^Toplevel description$/)
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("div.jumbotron p", text: /^Toplevel description$/)
       expect(html).to have_css("p a[href='mailto:admin@example.org']")
@@ -471,7 +471,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/license.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_link "https://creativecommons.org/publicdomain/zero/1.0/"
     end
@@ -479,13 +479,13 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/versions_multi.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_link "dataset-a-1.ttl"
       expect(html).to have_link "dataset-b-1.ttl"
       expect(html).to have_link "https://creativecommons.org/publicdomain/zero/1.0/"
       expect(html).to have_link "https://creativecommons.org/licenses/by/4.0/"
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).not_to have_link("", href: "")
       doc = Nokogiri::HTML5.parse(cont)
@@ -495,7 +495,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/versions-thumbnail.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_selector ".license"
       expect(html).to have_selector ".license img"
@@ -505,10 +505,10 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/versions-endpoint.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_link "https://example.org/endpoint"
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_link "https://example.org/endpoint"
     end
@@ -516,11 +516,11 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/versions-endpoint-dcat.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_link "https://example.org/endpoint"
       expect(html).to have_link "https://example.org/endpoint-info"
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_link "https://example.org/endpoint"
       expect(html).to have_link "https://example.org/endpoint-info"
@@ -529,17 +529,17 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/derived.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_link('"Source URL"', href: "https://example.org/source")
       @ttl2html.cleanup
 
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/derived-2.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_link('"Source URL"', href: "https://example.org/source")
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_link('"Source URL"', href: "https://example.org/source")
     end
@@ -547,7 +547,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_about.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("div.container p", text: "Test description")
     end
@@ -555,7 +555,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_content.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css("p.additional-content", text: "Test description")
     end
@@ -563,7 +563,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_shape.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("td code", text: "ex:title")
     end
@@ -571,7 +571,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_shape.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("table tfoot dl dt", text: "ex:")
       expect(html).to have_css("table tfoot dl dd", text: "https://example.org/")
@@ -580,7 +580,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_shape.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       #puts cont
       expect(html).to have_css("table td.url", text: "ex:title")
@@ -591,7 +591,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_shape_datatype.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       #puts cont
       expect(html).to have_css("table td:nth-child(3)", text: "2025^^xsd:gYear")
@@ -601,10 +601,10 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_labels_with_class.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Description")
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Class")
     end
@@ -612,7 +612,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_labels_with_class.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_multi_top_class.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/c.html"){|io| io.read }
+      cont = File.read("/tmp/html/c.html")
       html = Capybara.string cont
       expect(html).to have_css("dt", text: "Has Part")
     end
@@ -622,7 +622,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.output_html_files
       expect(File.exist?("/tmp/html/a.html")).to be true
       expect(File.exist?("/tmp/html/123/4567890123.html")).to be true
-      cont = open("/tmp/html/123/4567890123.html"){|io| io.read }
+      cont = File.read("/tmp/html/123/4567890123.html")
       html = Capybara.string cont
       expect(html).to have_css("a[href='../000/0000000001']")
     end
@@ -631,12 +631,12 @@ RSpec.describe TTL2HTML::App do
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/shape_ja.ttl"))
       @ttl2html.output_html_files
       expect(File.exist?("/tmp/html/AShape.html")).to be true
-      cont = open("/tmp/html/AShape.html"){|io| io.read }
+      cont = File.read("/tmp/html/AShape.html")
       html = Capybara.string cont
       #puts cont
       expect(html).to have_css("footer img[alt='RDFデータ']")
       expect(File.exist?("/tmp/html/about.html")).to be true
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("td", text: /^名称$/)
       expect(html).to have_css("td", text: /^名前を示すプロパティ$/)
@@ -646,7 +646,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("html[lang='en']", visible: false)
     end
@@ -654,7 +654,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_ja.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("html[lang='ja']", visible: false)
     end
@@ -662,7 +662,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).not_to have_css("footer a")
     end
@@ -670,7 +670,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_copyright.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("footer p", text: "Dataset Admin")
       expect(html).to have_css("footer p", text: "© 2021")
@@ -679,12 +679,12 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar a.nav-link[href='./']", text: "Home")
       expect(html).not_to have_css("nav.navbar a.nav-link[href='about.html']", text: "About")
       expect(html).not_to have_css("div.jumbotron a[href='about.html']", text: "About")
-      cont = open("/tmp/html/a/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar a.nav-link[href='../']", text: "Home")
       expect(html).not_to have_css("nav.navbar a.nav-link[href='../about.html']", text: "About")
@@ -694,12 +694,12 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_about.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar a.nav-link[href='./']", text: "Home")
       expect(html).to have_css("nav.navbar a.nav-link[href='about.html']", text: "About")
       expect(html).to have_css("div.jumbotron a[href='about.html']", text: "About")
-      cont = open("/tmp/html/a/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar a.nav-link[href='../']", text: "Home")
       expect(html).to have_css("nav.navbar a.nav-link[href='../about.html']", text: "About")
@@ -708,7 +708,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/navbar_dark.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar.navbar-dark")
       expect(html).to have_css("nav.navbar.bg-dark")
@@ -717,11 +717,11 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_logo.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar > a.navbar-brand img[src='logo.png']")
       expect(html).to have_css("nav.navbar > a.navbar-brand[href='./']")
-      cont = open("/tmp/html/a/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar > a.navbar-brand img[src='../logo.png']")
       expect(html).to have_css("nav.navbar > a.navbar-brand[href='../']")
@@ -730,11 +730,11 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_logo2.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar > a.navbar-brand img[src='https://example.org/logo.png']")
       expect(html).to have_css("nav.navbar > a.navbar-brand[href='./']")
-      cont = open("/tmp/html/a/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/b.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar > a.navbar-brand img[src='https://example.org/logo.png']")
       expect(html).to have_css("nav.navbar > a.navbar-brand[href='../']")
@@ -743,7 +743,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_logo.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("meta[property='og:title'][content='Test website']", visible: false)
       expect(html).to have_css("meta[property='og:type'][content='website']", visible: false)
@@ -753,7 +753,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_additional_link.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("nav.navbar a.nav-link[href='https://example.com/']", text: "Link1")
       expect(html).to have_css("nav.navbar a.nav-link[href='./']", text: "Link2")
@@ -762,10 +762,10 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/javascript_file_single.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css("script[src='../custom.js']", visible: false)
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("script[src='custom.js']", visible: false)
     end
@@ -773,7 +773,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/javascript_file.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css("script[src='../custom2.js']", visible: false)
       expect(html).to have_css("script[src='../custom1.js']", visible: false)
@@ -782,10 +782,10 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/css_file_single.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css("link[href='../custom.css']", visible: false)
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("link[href='custom.css']", visible: false)
     end
@@ -793,11 +793,11 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/css_file.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css("link[href='../custom2.css']", visible: false)
       expect(html).to have_css("link[href='../custom1.css']", visible: false)
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("link[href='custom2.css']", visible: false)
       expect(html).to have_css("link[href='custom1.css']", visible: false)
@@ -806,11 +806,11 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_breadcrumbs.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_breadcrumbs.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("nav ol.breadcrumb")
       expect(html).to have_css("nav ol.breadcrumb a", text: /^test title$/)
-      cont = open("/tmp/html/c.html"){|io| io.read }
+      cont = File.read("/tmp/html/c.html")
       html = Capybara.string cont
       expect(html).to have_css("nav ol.breadcrumb")
       expect(html.all("nav ol.breadcrumb li.breadcrumb-item").size).to eq 4
@@ -823,7 +823,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_breadcrumbs_inverse.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_breadcrumbs_inverse.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/c.html"){|io| io.read }
+      cont = File.read("/tmp/html/c.html")
       html = Capybara.string cont
       expect(html).to have_css("nav ol.breadcrumb")
       expect(html).to have_css("nav ol.breadcrumb a", text: /^test title$/)
@@ -834,7 +834,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_breadcrumbs_multi.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_breadcrumbs_multi.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/c.html"){|io| io.read }
+      cont = File.read("/tmp/html/c.html")
       html = Capybara.string cont
       expect(html).to have_css("nav ol.breadcrumb")
       expect(html.all("nav ol.breadcrumb li.breadcrumb-item").size).to eq 5
@@ -846,7 +846,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_breadcrumbs_propsequence.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_breadcrumbs_propsequence.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/d.html"){|io| io.read }
+      cont = File.read("/tmp/html/d.html")
       html = Capybara.string cont
       expect(html).to have_css("nav ol.breadcrumb")
       expect(html.all("nav ol.breadcrumb li.breadcrumb-item").size).to eq 6
@@ -855,10 +855,10 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_breadcrumbs_urimappings.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_breadcrumbs_urimappings.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/c.html"){|io| io.read }
+      cont = File.read("/tmp/html/c.html")
       html = Capybara.string cont
       expect(html).to have_css("nav ol.breadcrumb")
-      cont = open("/tmp/html/012/345/6789012.html"){|io| io.read }
+      cont = File.read("/tmp/html/012/345/6789012.html")
       html = Capybara.string cont
       expect(html).to have_css("nav ol.breadcrumb")
       expect(html).to have_css("nav ol.breadcrumb a[href='../../']", text: "Home")
@@ -867,13 +867,13 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example/example_breadcrumbs_labels.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example/example_breadcrumbs_labels.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/sect1.html"){|io| io.read }
+      cont = File.read("/tmp/html/sect1.html")
       html = Capybara.string cont
       expect(html).to have_css("nav ol.breadcrumb")
       expect(html).to have_css("nav ol.breadcrumb li.breadcrumb-item", count: 4)
       expect(html).to have_css("nav ol.breadcrumb a", text: /^test title$/)
       expect(html).to have_css("nav ol.breadcrumb a", text: /^Chap1$/)
-      cont = open("/tmp/html/subsect1.html"){|io| io.read }
+      cont = File.read("/tmp/html/subsect1.html")
       html = Capybara.string cont
       expect(html).to have_css("nav ol.breadcrumb")
       expect(html).to have_css("nav ol.breadcrumb li.breadcrumb-item", count: 5)
@@ -885,7 +885,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example_analytics.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css("head script[src='https://www.googletagmanager.com/gtag/js?id=zzz']", visible: false)
     end
@@ -893,13 +893,13 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_blank_subject.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a.html"){|io| io.read }
+      cont = File.read("/tmp/html/a.html")
       html = Capybara.string cont
       expect(html).to have_css("dl dd dl dt a[href='b']")
       expect(html).to have_css("dl dd dl dt", text: /^C$/)
       expect(html).to have_css("dl dd dl dd a[href='a']")
       expect(html).not_to have_css("dd", text: "FFF")
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("dl dd dl.border")
     end
@@ -907,18 +907,18 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_blank_order.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a.html"){|io| io.read }
+      cont = File.read("/tmp/html/a.html")
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_blank_order2.ttl"))
       @ttl2html.output_html_files
-      cont2 = open("/tmp/html/a.html"){|io| io.read }
+      cont2 = File.read("/tmp/html/a.html")
       expect(cont).to eq cont2
     end
     it "should output lang attr for literals with language tag" do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/c.html"){|io| io.read }
+      cont = File.read("/tmp/html/c.html")
       html = Capybara.string cont
       expect(html).to have_css("dl dd[lang='ja']", text: "test title")
     end
@@ -926,7 +926,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("meta[name=generator][content~=ttl2html]", visible: false)
     end
@@ -934,7 +934,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example_gcse.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("script[src='https://cse.google.com/cse.js?cx=0123456789:qidabcdefg']", visible: false)
       expect(html).to have_css("div.gcse-search")
@@ -944,7 +944,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example_ogp.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("meta[property='og:image'][content='https://example.org/logo2.png']", visible: false)
     end
@@ -952,7 +952,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example_ogp_with_logo.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css("meta[property='og:image'][content='https://example.org/logo2.png']", visible: false)
       expect(html).not_to have_css("meta[property='og:image'][content='https://example.org/logo.png']", visible: false)
@@ -961,10 +961,10 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example_content.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css("div.jumbotron div.description")
-      cont = open("/tmp/html/about.html"){|io| io.read }
+      cont = File.read("/tmp/html/about.html")
       html = Capybara.string cont
       expect(html).to have_css("div.jumbotron div.description")
     end
@@ -981,7 +981,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_qborder.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a.html"){|io| io.read }
+      cont = File.read("/tmp/html/a.html")
       html = Capybara.string cont
       links = html.all('a')
       hrefs = links.map { |a| a[:href] }
@@ -991,7 +991,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_schema_position.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a.html"){|io| io.read }
+      cont = File.read("/tmp/html/a.html")
       html = Capybara.string cont
       links = html.all('a')
       hrefs = links.map { |a| a[:href] }
@@ -1001,7 +1001,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_blank_qborder.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a.html"){|io| io.read }
+      cont = File.read("/tmp/html/a.html")
       html = Capybara.string cont
       order_values = html.all('dl.row.border').map do |dl|
         dt = dl.find('dt', text: 'Order', match: :first)
@@ -1013,11 +1013,11 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_amp.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       expect(cont).to include "test &amp; title"
       expect(cont).not_to include "test &amp;amp; title"
       expect(cont).not_to include "test & title"
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       expect(cont).to include "test &amp; title"
       expect(cont).not_to include "test &amp;amp; title"
       expect(cont).not_to include "test & title"
@@ -1026,7 +1026,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css "dl[itemscope]"
       expect(html).to have_css "dl[itemid='https://example.org/a']"
@@ -1035,7 +1035,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_blank_subject.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/b.html"){|io| io.read }
+      cont = File.read("/tmp/html/b.html")
       html = Capybara.string cont
       expect(html).to have_css "dl[itemscope]"
       expect(html).to have_css "dl[itemid='https://example.org/b']"
@@ -1048,7 +1048,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css "dl[itemtype='https://example.org/b']"
     end
@@ -1056,14 +1056,14 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "toplevel.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       expect(cont).not_to include "SPARQL"
     end
     it "should output index list name in index.html" do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_nolabel.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/index.html")
       html = Capybara.string cont
       expect(html).to have_css "h2", text: "List of B"
     end
@@ -1071,7 +1071,7 @@ RSpec.describe TTL2HTML::App do
       @ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example_copy_link.yml"))
       @ttl2html.load_turtle(File.join(spec_base_dir, "example", "example.ttl"))
       @ttl2html.output_html_files
-      cont = open("/tmp/html/a/index.html"){|io| io.read }
+      cont = File.read("/tmp/html/a/index.html")
       html = Capybara.string cont
       expect(html).to have_css "button#copy-link"
     end
@@ -1230,16 +1230,16 @@ RSpec.describe TTL2HTML::App do
       ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_blank_order.ttl"))
       ttl2html.output_turtle_files
-      cont = open("/tmp/html/a.ttl"){|io| io.read }
+      cont = File.read("/tmp/html/a.ttl")
       ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_blank_order2.ttl"))
       ttl2html.output_turtle_files
-      cont2 = open("/tmp/html/a.ttl"){|io| io.read }
+      cont2 = File.read("/tmp/html/a.ttl")
       expect(cont).to eq cont2
       ttl2html = TTL2HTML::App.new(File.join(spec_base_dir, "example", "example.yml"))
       ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_blank_order3.ttl"))
       ttl2html.output_turtle_files
-      cont3 = open("/tmp/html/a.ttl"){|io| io.read }
+      cont3 = File.read("/tmp/html/a.ttl")
       expect(cont).to eq cont3
       #puts cont3
     end
@@ -1249,8 +1249,8 @@ RSpec.describe TTL2HTML::App do
       ttl2 = File.join(spec_base_dir, "example", "example_blank_qborder2.ttl")
       ttl2html.load_turtle(ttl)
       ttl2html.output_turtle_files
-      cont = open("/tmp/html/a.ttl"){|io| io.read }
-      cont2 = open(ttl2){|io| io.read }
+      cont = File.read("/tmp/html/a.ttl")
+      cont2 = File.read(ttl2)
       expect(cont).to eq cont2
     end
     it "should output correctly when language literal data" do
