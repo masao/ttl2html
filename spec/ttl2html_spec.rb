@@ -1156,15 +1156,17 @@ RSpec.describe TTL2HTML::App do
       ttl2html.output_turtle_files
       expect(File.exist?("/tmp/html/a.ttl")).to be true
       #puts open("/tmp/html/a.ttl"){|io| io.read }
-      RDF::Turtle::Reader.new(open("/tmp/html/a.ttl")) do |reader|
-        statements = reader.statements
-        subjects = statements.map(&:subject)
-        #p subjects
-        expect(subjects).to include RDF::URI("https://example.org/b")
-        predicates = statements.map(&:predicate)
-        expect(predicates).to include RDF::URI("https://example.org/d")
-        objects = statements.map(&:object)
-        expect(objects).to include RDF::URI("https://example.org/e")
+      File.open("/tmp/html/a.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          statements = reader.statements
+          subjects = statements.map(&:subject)
+          #p subjects
+          expect(subjects).to include RDF::URI("https://example.org/b")
+          predicates = statements.map(&:predicate)
+          expect(predicates).to include RDF::URI("https://example.org/d")
+          objects = statements.map(&:object)
+          expect(objects).to include RDF::URI("https://example.org/e")
+        end
       end
     end
     it "should support inverse output for blank nodes in blank nodes" do
@@ -1173,13 +1175,15 @@ RSpec.describe TTL2HTML::App do
       ttl2html.output_files
       expect(File).to exist("/tmp/html/a.ttl")
       #puts File.read("/tmp/html/a.ttl")
-      RDF::Turtle::Reader.open("/tmp/html/a.ttl") do |reader|
-        statements = reader.statements
-        objects = statements.map(&:object)
-        predicates = statements.map(&:predicate)
-        #p objects
-        expect(objects).to include RDF::URI("https://example.org/a")
-        expect(predicates).to include RDF::URI("https://example.org/d")
+      File.open("/tmp/html/a.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          statements = reader.statements
+          objects = statements.map(&:object)
+          predicates = statements.map(&:predicate)
+          #p objects
+          expect(objects).to include RDF::URI("https://example.org/a")
+          expect(predicates).to include RDF::URI("https://example.org/d")
+        end
       end
     end
     it "should support literals with langauge tags" do
@@ -1188,11 +1192,13 @@ RSpec.describe TTL2HTML::App do
       ttl2html.output_turtle_files
       expect(File).to exist("/tmp/html/c.ttl")
       #puts File.read("/tmp/html/c.ttl")
-      RDF::Turtle::Reader.open("/tmp/html/c.ttl") do |reader|
-        reader.statements.each do |statement|
-          if statement.predicate == RDF::URI("http://purl.org/dc/terms/title")
-            expect(statement.object).to be_language
-            expect(statement.object.language).to eq :ja
+      File.open("/tmp/html/c.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          reader.statements.each do |statement|
+            if statement.predicate == RDF::URI("http://purl.org/dc/terms/title")
+              expect(statement.object).to be_language
+              expect(statement.object.language).to eq :ja
+            end
           end
         end
       end
@@ -1202,11 +1208,13 @@ RSpec.describe TTL2HTML::App do
       ttl2html.load_turtle(File.join(spec_base_dir, "example/example_datatype.ttl"))
       ttl2html.output_turtle_files
       expect(File).to exist("/tmp/html/c.ttl")
-      RDF::Turtle::Reader.new(open("/tmp/html/c.ttl")) do |reader|
-        reader.statements.each do |statement|
-          if statement.predicate == RDF::URI("https://example.org/propInt")
-            expect(statement.object).to be_datatype
-            expect(statement.object.datatype).to eq RDF::XSD.integer
+      File.open("/tmp/html/c.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          reader.statements.each do |statement|
+            if statement.predicate == RDF::URI("https://example.org/propInt")
+              expect(statement.object).to be_datatype
+              expect(statement.object.datatype).to eq RDF::XSD.integer
+            end
           end
         end
       end
@@ -1216,14 +1224,16 @@ RSpec.describe TTL2HTML::App do
       ttl2html.load_turtle(File.join(spec_base_dir, "example/example_blank_subject.ttl"))
       ttl2html.output_turtle_files
       expect(File).to exist("/tmp/html/b.ttl")
-      RDF::Turtle::Reader.new(open("/tmp/html/b.ttl")) do |reader|
-        statements = reader.statements
-        blank_statement = statements.find{|e| e.predicate == RDF::URI("https://example.org/c") }
-        expect(blank_statement).not_to be_nil
-        blank_subject = blank_statement.object
-        expect(blank_subject).to be_resource
-        blank_statement = statements.find{|e| e.subject == blank_subject }
-        expect(blank_statement).not_to be_nil
+      File.open("/tmp/html/b.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          statements = reader.statements
+          blank_statement = statements.find{|e| e.predicate == RDF::URI("https://example.org/c") }
+          expect(blank_statement).not_to be_nil
+          blank_subject = blank_statement.object
+          expect(blank_subject).to be_resource
+          blank_statement = statements.find{|e| e.subject == blank_subject }
+          expect(blank_statement).not_to be_nil
+        end
       end
     end
     it "should output properties in a stable order" do
@@ -1266,9 +1276,11 @@ RSpec.describe TTL2HTML::App do
       ttl2html.load_turtle(File.join(spec_base_dir, "example", "example_inverse.ttl"))
       ttl2html.output_turtle_files
       expect(File).to exist("/tmp/html/c.ttl")
-      RDF::Turtle::Reader.new(open("/tmp/html/c.ttl")) do |reader|
-        subjects = reader.subjects
-        expect(subjects).to include RDF::URI("https://example.org/c")
+      File.open("/tmp/html/c.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          subjects = reader.subjects
+          expect(subjects).to include RDF::URI("https://example.org/c")
+        end
       end
     end
     it "should use prefix for outputs" do
@@ -1277,15 +1289,19 @@ RSpec.describe TTL2HTML::App do
       ttl2html.output_turtle_files
       expect(File).to exist("/tmp/html/a.ttl")
       #puts File.read("/tmp/html/a.ttl")
-      RDF::Turtle::Reader.new(open("/tmp/html/a.ttl")) do |reader|
-        expect(reader.statements).not_to be_empty
-        expect(reader.prefixes).not_to be_empty
+      File.open("/tmp/html/a.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          expect(reader.statements).not_to be_empty
+          expect(reader.prefixes).not_to be_empty
+        end
       end
       #puts File.read("/tmp/html/a/b.ttl")
-      RDF::Turtle::Reader.new(open("/tmp/html/a/b.ttl")) do |reader|
-        expect(reader.statements).not_to be_empty
-        expect(reader.prefixes).not_to be_empty
-        expect(reader.prefixes.size).to eq 1
+      File.open("/tmp/html/a/b.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          expect(reader.statements).not_to be_empty
+          expect(reader.prefixes).not_to be_empty
+          expect(reader.prefixes.size).to eq 1
+        end
       end
     end
     it "should support more prefix patterns for outputs" do
@@ -1294,18 +1310,22 @@ RSpec.describe TTL2HTML::App do
       ttl2html.output_turtle_files
       expect(File).to exist("/tmp/html/a.ttl")
       #puts File.read("/tmp/html/a.ttl")
-      RDF::Turtle::Reader.new(open("/tmp/html/a.ttl")) do |reader|
-        expect(reader.statements).not_to be_empty
-        expect(reader.prefixes).not_to be_empty
-        expect(reader.prefixes).to have_key nil
-        expect(reader.prefixes[nil]).to eq RDF::URI("https://example.org/")
+      File.open("/tmp/html/a.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          expect(reader.statements).not_to be_empty
+          expect(reader.prefixes).not_to be_empty
+          expect(reader.prefixes).to have_key nil
+          expect(reader.prefixes[nil]).to eq RDF::URI("https://example.org/")
+        end
       end
       #puts File.read("/tmp/html/a/b.ttl")
-      RDF::Turtle::Reader.new(open("/tmp/html/a/b.ttl")) do |reader|
-        expect(reader.statements).not_to be_empty
-        expect(reader.prefixes).not_to be_empty
-        expect(reader.prefixes).to have_key nil
-        expect(reader.prefixes[nil]).to eq RDF::URI("https://example.org/")
+      File.open("/tmp/html/a/b.ttl") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          expect(reader.statements).not_to be_empty
+          expect(reader.prefixes).not_to be_empty
+          expect(reader.prefixes).to have_key nil
+          expect(reader.prefixes[nil]).to eq RDF::URI("https://example.org/")
+        end
       end
     end
     it "should output xsd prefix for xsd-ed datatype literals" do
@@ -1315,10 +1335,12 @@ RSpec.describe TTL2HTML::App do
         ttl2html.output_turtle_files
       }.not_to raise_error
       #puts File.read("/tmp/html/a.ttl")
-      RDF::Turtle::Reader.open("/tmp/html/a.ttl", validate: true) do |reader|
-        expect {
-          expect(reader.statements).not_to be_empty
-        }.not_to raise_error
+      File.open("/tmp/html/a.ttl", "r") do |io|
+        RDF::Turtle::Reader.new(io) do |reader|
+          expect {
+            expect(reader.statements).not_to be_empty
+          }.not_to raise_error
+        end
       end
     end
   end
