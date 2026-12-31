@@ -40,34 +40,38 @@ module TTL2HTML
       config
     end
 
+    def open_turtle(file, &block)
+      if file.end_with?(".gz")
+        Zlib::GzipReader.open(file, &block)
+      else
+        File.open(file, "r:UTF-8", &block)
+      end
+    end
     def load_turtle(file)
       $stderr.puts "loading #{file}..."
       count = 0
       subjects = Set.new
-      if file.end_with?(".gz")
-        io = Zlib::GzipReader.open(file)
-      else
-        io = File.open(file)
-      end
-      RDF::Format.for(:turtle).reader.new(io) do |reader|
-        reader.each_statement do |statement|
-          s = statement.subject
-          v = statement.predicate
-          o = statement.object
-          count += 1
-          subjects << s
-          @data[s.to_s] ||= {}
-          @data[s.to_s][v.to_s] ||= []
-          if o.is_a? RDF::URI or o.is_a? RDF::Node
-            @data[s.to_s][v.to_s] << o.to_s
-            @data_inverse[o.to_s] ||= {}
-            @data_inverse[o.to_s][v.to_s] ||= []
-            @data_inverse[o.to_s][v.to_s] << s.to_s
-          else
-            @data[s.to_s][v.to_s] << o
+      open_turtle(file) do |io|
+        RDF::Format.for(:turtle).reader.new(io) do |reader|
+          reader.each_statement do |statement|
+            s = statement.subject
+            v = statement.predicate
+            o = statement.object
+            count += 1
+            subjects << s
+            @data[s.to_s] ||= {}
+            @data[s.to_s][v.to_s] ||= []
+            if o.is_a? RDF::URI or o.is_a? RDF::Node
+              @data[s.to_s][v.to_s] << o.to_s
+              @data_inverse[o.to_s] ||= {}
+              @data_inverse[o.to_s][v.to_s] ||= []
+              @data_inverse[o.to_s][v.to_s] << s.to_s
+            else
+              @data[s.to_s][v.to_s] << o
+            end
           end
+          @prefix.merge! reader.prefixes
         end
-        @prefix.merge! reader.prefixes
       end
       $stderr.puts "#{count} triples. #{subjects.size} subjects."
       @data

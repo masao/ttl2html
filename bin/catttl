@@ -38,15 +38,16 @@ ARGV.each do |file|
   if File.extname(filename) == ".gz"
     klass = Zlib::GzipReader
   end
-  io = klass.open(filename)
-  io.each do |line|
-    line = line.chomp
-    next if line.empty?
-    if line =~ /^@prefix\s+(\w[\w\-]*):\s*<(.+)>/
-      prefix[$1] ||= []
-      prefix[$1] << $2
-    else
-      ttl << line
+  klass.open(filename) do |io|
+    io.each do |line|
+      line = line.chomp
+      next if line.empty?
+      if line =~ /^@prefix\s+(\w[\w\-]*):\s*<(.+)>/
+        prefix[$1] ||= []
+        prefix[$1] << $2
+      else
+        ttl << line
+      end
     end
   end
 end
